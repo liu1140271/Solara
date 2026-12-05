@@ -47,6 +47,13 @@ import {
     initDesktopLyricsInteractions
 } from "./features/lyrics.js";
 import {
+    isPipLyricsSupported,
+    isPipLyricsOpen,
+    openPipLyrics,
+    closePipLyrics,
+    onPipLyricsClose
+} from "./features/pip-lyrics.js";
+import {
     initSettings,
     showNotification,
     applySettingsToUI
@@ -1255,6 +1262,29 @@ function setupEventHandlers() {
     }
     if (dom.qualityToggle) {
         dom.qualityToggle.addEventListener("click", (e) => togglePlayerQualityMenu(e, state, dom, isMobileView));
+    }
+    if (dom.pipLyricsBtn) {
+        const refreshPipLyricsBtn = () => {
+            dom.pipLyricsBtn.textContent = isPipLyricsOpen() ? "桌面歌词 · 开" : "桌面歌词";
+        };
+        dom.pipLyricsBtn.addEventListener("click", async () => {
+            if (!isPipLyricsSupported()) {
+                showNotification("当前浏览器不支持桌面歌词，请使用 Chrome 或 Edge", "warning", dom);
+                return;
+            }
+            if (isPipLyricsOpen()) {
+                closePipLyrics();
+                refreshPipLyricsBtn();
+                return;
+            }
+            const result = await openPipLyrics(state);
+            if (!result.ok) {
+                showNotification("桌面歌词窗口打开失败，请检查浏览器设置", "error", dom);
+                return;
+            }
+            refreshPipLyricsBtn();
+        });
+        onPipLyricsClose(refreshPipLyricsBtn);
     }
     if (dom.mobileQualityToggle) {
         dom.mobileQualityToggle.addEventListener("click", (e) => togglePlayerQualityMenu(e, state, dom, isMobileView));
