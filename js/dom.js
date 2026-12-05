@@ -59,6 +59,7 @@ export const dom = {
     volumeIcon: document.getElementById("volumeIcon"),
     volumeIconWrap: document.getElementById("volumeIconWrap"),
     qualityToggle: document.getElementById("qualityToggle"),
+    pipLyricsBtn: document.getElementById("pipLyricsBtn"),
     playerQualityMenu: document.getElementById("playerQualityMenu"),
     qualityLabel: document.getElementById("qualityLabel"),
     mobileToolbarTitle: document.getElementById("mobileToolbarTitle"),
