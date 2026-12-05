@@ -3,6 +3,7 @@
  */
 
 import { API } from "../constants.js";
+import { updatePipLyrics } from "./pip-lyrics.js";
 
 export function parseLyrics(lyricText, state) {
     const lines = lyricText.split('\n');
@@ -131,6 +132,7 @@ export function displayLyrics(state, dom) {
     if (state.isMobileInlineLyricsOpen) {
         syncLyrics(state, dom);
     }
+    updatePipLyrics(state);
 }
 
 export function syncLyrics(state, dom) {
@@ -179,6 +181,7 @@ export function syncLyrics(state, dom) {
             });
         });
     }
+    updatePipLyrics(state);
 }
 
 const lyricsMemoryCache = new Map();
@@ -228,6 +231,7 @@ export async function loadLyrics(song, state, dom, debugLogger = null) {
             }
             state.lyricsData = [];
             state.currentLyricLine = -1;
+            updatePipLyrics(state);
             log("[歌词解析] 接口返回空，暂无歌词数据");
         }
     } catch (error) {
@@ -239,6 +243,7 @@ export async function loadLyrics(song, state, dom, debugLogger = null) {
         }
         state.lyricsData = [];
         state.currentLyricLine = -1;
+        updatePipLyrics(state);
         log(`[歌词异常] 解析出错: ${error?.message || error}`);
     }
 }
